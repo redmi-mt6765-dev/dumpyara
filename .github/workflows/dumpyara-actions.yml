@@ -7,7 +7,10 @@ on:
         description: "Download URL of your OEM's firmware package"
         required: true
         type: string
-
+      name:
+        description: "Name of your OEM's firmware package with extension"
+        required: true
+        type: string
 jobs:
   dump:
     runs-on: ubuntu-latest
@@ -18,12 +21,20 @@ jobs:
 
     steps:
 
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v5
+        with:
+            python-version: 3.9
+
       - name: Setup Environment 🔧⚙️
         run: |
-          curl -L -O https://raw.githubusercontent.com/AndroidDumps/dumpyara/refs/heads/master/setup.sh
-          bash setup.sh
+          sudo apt-get update
+          sudo apt-get install -y erofs-utils android-sdk-libsparse-utils
 
       - name: Run Dumpyara 🚀💣
         run: |
-          curl -L -O https://raw.githubusercontent.com/AndroidDumps/dumpyara/refs/heads/master/dumpyara.sh
-          bash dumpyara.sh "${{ inputs.URL }}" "${{ secrets.GH_PAT }}"
+          python -m pip install --upgrade pip
+          pip install dumpyara
+          mkdir input
+          curl -L "${{ inputs.URL }}" -o "input/${{ inputs.name }}"
+          python -m dumpyara "input/${{ inputs.name }}"

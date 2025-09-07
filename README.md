@@ -1,4 +1,4 @@
-# 🗑️🤖 Dumpyara Actions
+# 🗑️🤖 Dumpyara Actions - Python
 
 ---
 
@@ -14,12 +14,6 @@ This repository targets 🎯 to extract OEM (e.g. Xiaomi, Samsung, Motorola, etc
 - Navigate 🧭 to **Actions** tab.
 - Select a workflow seen 🙉 there.
 - Fill all asked details 🐻‍❄️.
-- Also set up ⚙️ following actions-secrets:
-
-| Secrets's Name | Details | Required |
-|:-----|:------:|------:|
-| GH_PAT | Your GitHub's Personal Access Token ? | true |
-
 - Run that workflow and see the magic 🪄.
 
 ---
